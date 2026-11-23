@@ -19,7 +19,6 @@ export const personalInfo = {
   fullName: "Ryonandha Mitchell Anggardha Putra",
   shortName: "Ryonandha",
   title: "Information Systems Graduate | Web Developer & Cloud Enthusiast",
-  phone: "+62 877-4361-7149",
   email: "ryonandhar@gmail.com",
   location: "Purwokerto, Indonesia",
   github: "https://github.com/Ryonandha",

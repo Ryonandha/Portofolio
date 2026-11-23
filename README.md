@@ -34,7 +34,7 @@ Portofolio/
 │   ├── sipeka.png          # Proyek Skripsi SiPeka
 │   ├── relawan-aat.png     # Proyek Relawan AAT
 │   ├── run-2026.png        # Proyek Run 2026
-│   ├── ryonandha.png       # Foto profil
+│   ├── FOTO SAYA.jpg       # Foto profil
 │   └── CV.pdf              # File CV
 ├── src/
 │   ├── assets/tools/       # Ikon tech stack

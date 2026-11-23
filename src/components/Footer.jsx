@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Phone, ArrowUp } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
 import { personalInfo } from "../data";
 
 const Footer = () => {
@@ -78,15 +78,6 @@ const Footer = () => {
               >
                 <Mail size={15} />
                 <span>{personalInfo.email}</span>
-              </a>
-              <a
-                href={`https://wa.me/${personalInfo.phone.replace(/[^0-9]/g, "")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-zinc-100 transition-colors"
-              >
-                <Phone size={15} />
-                <span>{personalInfo.phone}</span>
               </a>
             </div>
           </div>

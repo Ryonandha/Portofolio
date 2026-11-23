@@ -3,7 +3,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  Phone,
   ExternalLink,
   FileText,
   Copy,
@@ -29,7 +28,6 @@ import {
   personalInfo,
   professionalExperiences,
   educationHistory,
-  certifications,
   organizations,
   skillCategories,
   listProyek,
@@ -39,18 +37,11 @@ function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeFilter, setActiveFilter] = useState("all");
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
-  };
-
-  const handleCopyPhone = () => {
-    navigator.clipboard.writeText(personalInfo.phone);
-    setCopiedPhone(true);
-    setTimeout(() => setCopiedPhone(false), 2500);
   };
 
   // Filter projects
@@ -166,7 +157,7 @@ function App() {
                 <div className="flex items-center gap-4">
                   <div className="relative">
                     <img
-                      src="/ryonandha.png"
+                      src="/FOTO SAYA.jpg"
                       alt={personalInfo.fullName}
                       className="w-20 h-20 rounded-2xl object-cover bg-zinc-800 border-2 border-zinc-700 shadow-md"
                     />
@@ -229,13 +220,11 @@ function App() {
                     {personalInfo.location}
                   </span>
                   <a
-                    href={`https://wa.me/${personalInfo.phone.replace(/[^0-9]/g, "")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+                    href={`mailto:${personalInfo.email}`}
+                    className="flex items-center gap-1 text-indigo-400 hover:text-indigo-300 transition-colors"
                   >
-                    <Phone size={12} />
-                    <span>WhatsApp</span>
+                    <Mail size={12} />
+                    <span>Email</span>
                   </a>
                 </div>
               </div>
@@ -817,30 +806,12 @@ function App() {
                 <span>Kirim Email Langsung</span>
               </a>
 
-              <a
-                href={`https://wa.me/${personalInfo.phone.replace(/[^0-9]/g, "")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-sm shadow-lg shadow-emerald-700/30 transition-all cursor-pointer"
-              >
-                <Phone size={16} />
-                <span>Chat via WhatsApp</span>
-              </a>
-
               <button
                 onClick={handleCopyEmail}
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm border border-zinc-700 transition-all cursor-pointer"
               >
                 {copiedEmail ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
                 <span>{copiedEmail ? "Email Disalin!" : "Salin Email"}</span>
-              </button>
-
-              <button
-                onClick={handleCopyPhone}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 font-medium text-sm border border-zinc-700 transition-all cursor-pointer"
-              >
-                {copiedPhone ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
-                <span>{copiedPhone ? "No. HP Disalin!" : "Salin No. HP"}</span>
               </button>
 
               <a
@@ -866,8 +837,6 @@ function App() {
 
             <div className="pt-4 text-xs font-mono text-zinc-400 flex flex-wrap justify-center gap-4">
               <span>Email: <span className="text-zinc-200">{personalInfo.email}</span></span>
-              <span>•</span>
-              <span>Telepon: <span className="text-zinc-200">{personalInfo.phone}</span></span>
               <span>•</span>
               <span>Lokasi: <span className="text-zinc-200">{personalInfo.location}</span></span>
             </div>
