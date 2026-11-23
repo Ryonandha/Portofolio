@@ -18,7 +18,7 @@ Website portofolio pribadi modern, minimalis, dan berfokus pada rekayasa perangk
 
 - **Desain Modern & Clean:** Estetika minimalis dark mode (zinc-950) terinspirasi platform tech modern (Vercel, Linear, Raycast) tanpa visual clutter / AI slop.
 - **Performa Instan:** Menghilangkan preloader buatan dan beban 3D berat. Bundle size turun drastis dari **3.6 MB ke ~258 kB** (build time hanya 3 detik!).
-- **Studi Kasus Unggulan:** 3 proyek unggulan lengkap dengan arsitektur teknis, metrik kinerja nyata (IndoBERT akurasi 77.3%), dan peran implementasi.
+- **Studi Kasus Unggulan:** 2 proyek unggulan lengkap dengan arsitektur teknis, metrik kinerja nyata (IndoBERT akurasi 77.3%), dan peran implementasi.
 - **Filter Proyek Interaktif:** Filter kategori dinamis (Full-Stack, Frontend, AI/ML).
 - **Keahlian Terstruktur:** Dikelompokkan ke 4 kategori arsitektur (Backend, Frontend, AI, Tools & Cloud).
 - **Detail Proyek Interaktif:** Modal detail studi kasus lengkap dengan tangkapan layar, fitur utama, dan tautan repositori/demo.
@@ -33,7 +33,8 @@ Portofolio/
 ├── public/                 # Screenshot proyek & CV.pdf
 │   ├── sipeka.png          # Proyek Skripsi SiPeka
 │   ├── relawan-aat.png     # Proyek Relawan AAT
-│   ├── run-2026.png        # Proyek Run 2026
+│   ├── kanban.png          # Proyek Kanban Board
+│   ├── es-kopi-brasil.png  # Proyek Es Kopi Brasil
 │   ├── FOTO SAYA.jpg       # Foto profil
 │   └── CV.pdf              # File CV
 ├── src/

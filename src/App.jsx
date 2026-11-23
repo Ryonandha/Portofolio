@@ -144,7 +144,9 @@ function App() {
                   <p className="text-xs text-zinc-400 mt-0.5">Pengalaman Kerja &amp; Dev</p>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-bold font-mono text-white">8 Proyek</div>
+                  <div className="text-2xl sm:text-3xl font-bold font-mono text-white">
+                    {listProyek.length} Proyek
+                  </div>
                   <p className="text-xs text-zinc-400 mt-0.5">Web, Data &amp; NLP</p>
                 </div>
               </div>
@@ -366,7 +368,7 @@ function App() {
               Proyek Pilihan &amp; Penelitian Skripsi
             </h2>
             <p className="text-zinc-400 text-sm sm:text-base max-w-2xl">
-              Proyek unggulan yang mencakup penelitian skripsi NLP IndoBERT, sistem website relawan nyata, dan proposal Program Kreativitas Mahasiswa (PKM).
+              Proyek unggulan yang mencakup penelitian skripsi NLP IndoBERT dan sistem website relawan nyata.
             </p>
           </div>
 
