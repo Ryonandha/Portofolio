@@ -1,4 +1,5 @@
 import React from "react";
+import { Images } from "lucide-react";
 
 const ACCENT_STYLES = {
   blue: {
@@ -33,15 +34,20 @@ const ACCENT_STYLES = {
   },
 };
 
-const TITLE_SIZE_CLASSES = {
-  card: "text-2xl sm:text-[1.75rem]",
-  featured: "text-3xl sm:text-4xl lg:text-[2.5rem]",
-  modal: "text-3xl sm:text-5xl",
-};
+function getTitleSizeClass(variant, markLength) {
+  if (variant === "modal") {
+    return markLength > 13 ? "text-2xl sm:text-4xl" : "text-3xl sm:text-5xl";
+  }
+  if (variant === "featured") {
+    return markLength > 13
+      ? "text-2xl sm:text-3xl lg:text-[2.15rem]"
+      : "text-3xl sm:text-4xl lg:text-[2.6rem]";
+  }
+  return markLength > 13 ? "text-xl sm:text-2xl" : "text-2xl sm:text-[1.75rem]";
+}
 
 /**
- * Typographic project cover rendered when a project does not have UI screenshots,
- * displaying its branded wordmark (e.g. "Patungin.") instead of GitHub page captures.
+ * Typographic editorial project cover styled after "Patungin." for unified card previews.
  */
 const ProjectCover = ({ project, variant = "card" }) => {
   const accent = ACCENT_STYLES[project.coverAccent] || ACCENT_STYLES.indigo;
@@ -49,10 +55,20 @@ const ProjectCover = ({ project, variant = "card" }) => {
   const dot = project.coverDot !== undefined ? project.coverDot : ".";
   const tagline = project.coverTag || project.subtitle;
   const host = project.coverHost;
-  const titleSize = TITLE_SIZE_CLASSES[variant] || TITLE_SIZE_CLASSES.card;
+  const screensCount = project.images?.length || 0;
+  const titleSize = getTitleSizeClass(variant, mark.length);
+
+  const paddingClass =
+    variant === "featured"
+      ? "p-5 sm:p-6"
+      : variant === "modal"
+        ? "p-5 sm:p-7"
+        : "p-4 sm:p-5";
 
   return (
-    <div className="relative w-full h-full bg-[#0d0d12] overflow-hidden flex flex-col justify-between p-4 sm:p-6 select-none">
+    <div
+      className={`relative w-full h-full bg-[#0d0d12] overflow-hidden flex flex-col justify-between ${paddingClass} select-none`}
+    >
       {/* Subtle architectural background */}
       <div className="absolute inset-0 bg-dot-pattern opacity-35 pointer-events-none" />
       <div
@@ -65,38 +81,46 @@ const ProjectCover = ({ project, variant = "card" }) => {
       {/* Top meta row */}
       <div className="relative z-10 flex items-center justify-between gap-2">
         <span
-          className={`inline-flex items-center px-2 py-0.5 rounded-md border font-mono text-[10px] uppercase tracking-wider ${accent.badge}`}
+          className={`inline-flex items-center px-2 py-0.5 rounded-md border font-mono text-[10px] uppercase tracking-wider shrink-0 ${accent.badge}`}
         >
           {project.categoryName}
         </span>
 
         {host && (
-          <span className="font-mono text-[10px] text-zinc-400 bg-zinc-900/80 border border-zinc-800/90 px-2 py-0.5 rounded-md truncate max-w-[160px]">
+          <span className="font-mono text-[10px] text-zinc-400 bg-zinc-900/80 border border-zinc-800/90 px-2 py-0.5 rounded-md truncate max-w-[180px]">
             {host}
           </span>
         )}
       </div>
 
       {/* Center typographic wordmark */}
-      <div className="relative z-10 my-auto py-3 flex flex-col items-center text-center transition-transform duration-500 group-hover:scale-[1.03]">
+      <div className="relative z-10 my-auto py-2 flex flex-col items-center text-center transition-transform duration-500 group-hover:scale-[1.03]">
         <div
-          className={`font-extrabold tracking-tight text-white leading-none ${titleSize}`}
+          className={`font-extrabold tracking-tight text-white leading-tight ${titleSize}`}
         >
           <span>{mark}</span>
           {dot && <span className={accent.dot}>{dot}</span>}
         </div>
 
         {tagline && (
-          <p className="mt-2.5 text-[11px] sm:text-xs text-zinc-400 max-w-xs line-clamp-2 leading-relaxed">
+          <p className="mt-2 text-[11px] sm:text-xs text-zinc-400 max-w-xs line-clamp-2 leading-relaxed">
             {tagline}
           </p>
         )}
       </div>
 
-      {/* Bottom hairline accent */}
-      <div className="relative z-10 flex items-center gap-2">
+      {/* Bottom hairline accent & optional screen count */}
+      <div className="relative z-10 flex items-center gap-2.5">
+        {screensCount > 0 && variant !== "modal" && (
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-zinc-900/90 border border-zinc-700/80 text-[10px] font-mono text-zinc-200 shrink-0">
+            <Images size={11} className="text-indigo-400" />
+            <span>
+              {screensCount} {screensCount === 1 ? "Screen" : "Screens"}
+            </span>
+          </span>
+        )}
         <div className={`h-px flex-1 bg-gradient-to-r ${accent.line}`} />
-        <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest">
+        <span className="font-mono text-[10px] text-zinc-400 uppercase tracking-widest shrink-0">
           {project.tech?.slice(0, 2).join(" · ")}
         </span>
       </div>

@@ -7,20 +7,33 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
   const [isAnimating, setIsAnimating] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [prevProjectId, setPrevProjectId] = useState(project?.id ?? null);
+
+  if ((project?.id ?? null) !== prevProjectId) {
+    setPrevProjectId(project?.id ?? null);
+    setCurrentImageIndex(0);
+  }
 
   useEffect(() => {
     if (isOpen) {
-      setIsVisible(true);
-      setCurrentImageIndex(0);
-      const timer = setTimeout(() => setIsAnimating(true), 20);
       document.body.style.overflow = "hidden";
-      return () => clearTimeout(timer);
-    } else {
-      setIsAnimating(false);
-      const timer = setTimeout(() => setIsVisible(false), 250);
-      document.body.style.overflow = "unset";
-      return () => clearTimeout(timer);
+      const showTimer = setTimeout(() => {
+        setIsVisible(true);
+        requestAnimationFrame(() => setIsAnimating(true));
+      }, 0);
+      return () => {
+        clearTimeout(showTimer);
+        document.body.style.overflow = "unset";
+      };
     }
+
+    const hideAnimTimer = setTimeout(() => setIsAnimating(false), 0);
+    const hideTimer = setTimeout(() => setIsVisible(false), 250);
+    document.body.style.overflow = "unset";
+    return () => {
+      clearTimeout(hideAnimTimer);
+      clearTimeout(hideTimer);
+    };
   }, [isOpen]);
 
   // Handle ESC key press
@@ -97,6 +110,7 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
                 <img
                   src={images[currentImageIndex]}
                   alt={`${project.title} screenshot ${currentImageIndex + 1}`}
+                  loading="lazy"
                   className="w-full h-full object-contain p-1.5 transition-opacity duration-300"
                 />
                 {images.length > 1 && (

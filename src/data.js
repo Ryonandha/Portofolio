@@ -1,20 +1,5 @@
 // src/data.js — Data portofolio terverifikasi sesuai CV resmi
 
-import imgVscode from "./assets/tools/vscode.png";
-import imgReact from "./assets/tools/reactjs.png";
-import imgNext from "./assets/tools/nextjs.png";
-import imgTailwind from "./assets/tools/tailwind.png";
-import imgBootstrap from "./assets/tools/bootstrap.png";
-import imgVite from "./assets/tools/vite.png";
-import imgFigma from "./assets/tools/figma.png";
-import imgJs from "./assets/tools/js.png";
-import imgPHP from "./assets/tools/php.png";
-import imgMySQL from "./assets/tools/mysql.png";
-import imgTs from "./assets/tools/ts.png";
-import imgNode from "./assets/tools/nodejs.png";
-import imgAi from "./assets/tools/ai.png";
-import imgGithub from "./assets/tools/github.png";
-
 export const personalInfo = {
   fullName: "Ryonandha Mitchell Anggardha Putra",
   shortName: "Ryonandha",
@@ -23,9 +8,11 @@ export const personalInfo = {
   location: "Purwokerto, Indonesia",
   github: "https://github.com/Ryonandha",
   linkedin: "https://linkedin.com/in/ryonandha/",
-  gpa: "3.7 / 4.0",
+  gpa: "3.70 / 4.00",
+  gpaShort: "3.70",
   degree: "S1 Sistem Informasi (Bachelor's Degree)",
   institution: "Sekolah Tinggi Ilmu Komputer Yos Sudarso (STIKOM Yos Sudarso)",
+  shortInstitution: "STIKOM Yos Sudarso",
   graduation: "Oktober 2026",
   summary:
     "Lulusan S1 Sistem Informasi STIKOM Yos Sudarso dengan IPK 3.70 dan alumni Bangkit Academy (Cloud Computing Cohort 2024 oleh Google, Tokopedia, Gojek, Traveloka). Berpengalaman dalam pengembangan backend web dengan Laravel, cloud computing di Google Cloud Platform (GCP), pengolahan data & NLP, serta dukungan administratif, verifikasi dokumen, dan komunikasi lintas instansi.",
@@ -77,7 +64,7 @@ export const educationHistory = {
   institution: "Sekolah Tinggi Ilmu Komputer Yos Sudarso",
   degree: "S1 Sistem Informasi (Bachelor of Information Systems)",
   graduation: "Lulus Oktober 2026",
-  gpa: "3.7 / 4.0 (Kumulatif)",
+  gpa: "3.70 / 4.00",
   location: "Purwokerto, Indonesia",
   thesisTitle: "Sistem Pemantauan Kesehatan Mental Mahasiswa (Early Mental Health Monitoring System)",
   thesisDesc: "Sistem berbasis web untuk deteksi dini permasalahan kesehatan mental mahasiswa menggunakan IndoBERT dan Natural Language Processing (NLP) untuk mengklasifikasikan emosi dari teks tulisan pengguna.",
@@ -128,54 +115,54 @@ export const skillCategories = [
     category: "Programming Languages",
     description: "Bahasa pemrograman utama yang dikuasai untuk web, pengolahan data, dan backend.",
     skills: [
-      { name: "PHP", level: "Advanced", icon: imgPHP, note: "Modern PHP 8+, Object-Oriented, MVC" },
-      { name: "Python", level: "Intermediate", icon: imgAi, note: "Data Processing (Pandas, NumPy, Scikit-learn)" },
-      { name: "SQL", level: "Advanced", icon: imgMySQL, note: "Relational Database Queries & Schema Design" },
-      { name: "JavaScript", level: "Advanced", icon: imgJs, note: "ES6+, Async/Await, Web APIs" },
-      { name: "TypeScript", level: "Intermediate", icon: imgTs, note: "Type-Safe Development & Interfaces" },
-      { name: "HTML & CSS", level: "Advanced", icon: imgTailwind, note: "Semantic Markup, Responsive Styling" },
+      { name: "PHP", level: "Advanced", iconKey: "php", note: "Modern PHP 8+, Object-Oriented, MVC" },
+      { name: "Python", level: "Intermediate", iconKey: "python", note: "Data Processing (Pandas, NumPy, Scikit-learn)" },
+      { name: "SQL", level: "Advanced", iconKey: "sql", note: "Relational Database Queries & Schema Design" },
+      { name: "JavaScript", level: "Advanced", iconKey: "js", note: "ES6+, Async/Await, Web APIs" },
+      { name: "TypeScript", level: "Intermediate", iconKey: "ts", note: "Type-Safe Development & Interfaces" },
+      { name: "HTML & CSS", level: "Advanced", iconKey: "htmlcss", note: "Semantic Markup, Responsive Styling" },
     ],
   },
   {
     category: "Frameworks & Libraries",
     description: "Kerangka kerja modern untuk pengembangan web full-stack dan machine learning.",
     skills: [
-      { name: "Laravel", level: "Advanced", icon: imgPHP, note: "Backend Web Development, Sanctum, Livewire" },
-      { name: "React.js", level: "Advanced", icon: imgReact, note: "State Management, Hooks, Component UI" },
-      { name: "Next.js", level: "Intermediate", icon: imgNext, note: "App Router, SSR, Server Actions" },
-      { name: "Tailwind CSS", level: "Advanced", icon: imgTailwind, note: "Modern Utility-First Design" },
-      { name: "Bootstrap", level: "Advanced", icon: imgBootstrap, note: "Responsive Component Framework" },
-      { name: "Scikit-learn", level: "Intermediate", icon: imgAi, note: "Klasifikasi Teks, TF-IDF, Naive Bayes" },
+      { name: "Laravel", level: "Advanced", iconKey: "laravel", note: "Backend Web Development, Sanctum, Livewire" },
+      { name: "React.js", level: "Advanced", iconKey: "react", note: "State Management, Hooks, Component UI" },
+      { name: "Next.js", level: "Intermediate", iconKey: "nextjs", note: "App Router, SSR, Server Actions" },
+      { name: "Tailwind CSS", level: "Advanced", iconKey: "tailwind", note: "Modern Utility-First Design" },
+      { name: "Bootstrap", level: "Advanced", iconKey: "bootstrap", note: "Responsive Component Framework" },
+      { name: "Scikit-learn", level: "Intermediate", iconKey: "sklearn", note: "Klasifikasi Teks, TF-IDF, Naive Bayes" },
     ],
   },
   {
     category: "Cloud & DevOps",
     description: "Kompetensi cloud computing melalui Bangkit Academy dan deployment aplikasi.",
     skills: [
-      { name: "Google Cloud (GCP)", level: "Intermediate", icon: imgNode, note: "Compute Engine, App Engine, Cloud Storage" },
-      { name: "Cloud Deployment", level: "Intermediate", icon: imgNext, note: "Hosting Backend Services, Azure / Vercel" },
-      { name: "Vite", level: "Advanced", icon: imgVite, note: "Modern Frontend Build Tooling" },
+      { name: "Google Cloud (GCP)", level: "Intermediate", iconKey: "gcp", note: "Compute Engine, App Engine, Cloud Storage" },
+      { name: "Cloud Deployment", level: "Intermediate", iconKey: "cloud-deploy", note: "Hosting Backend Services, Azure / Vercel" },
+      { name: "Vite", level: "Advanced", iconKey: "vite", note: "Modern Frontend Build Tooling" },
     ],
   },
   {
     category: "Tools & Software",
     description: "Perangkat kerja untuk kolaborasi, desain grafis, API testing, dan analisis data.",
     skills: [
-      { name: "Git & GitHub", level: "Advanced", icon: imgGithub, note: "Version Control, Branching, Repository" },
-      { name: "Microsoft Excel", level: "Advanced", icon: imgVscode, note: "Data Entry, Statistical Analysis, Reporting" },
-      { name: "Postman", level: "Intermediate", icon: imgNode, note: "API Testing, Endpoint Verification" },
-      { name: "Figma", level: "Intermediate", icon: imgFigma, note: "UI/UX Wireframing & Asset Visual" },
-      { name: "VS Code", level: "Advanced", icon: imgVscode, note: "Primary Development IDE" },
+      { name: "Git & GitHub", level: "Advanced", iconKey: "github", note: "Version Control, Branching, Repository" },
+      { name: "Microsoft Excel", level: "Advanced", iconKey: "excel", note: "Data Entry, Statistical Analysis, Reporting" },
+      { name: "Postman", level: "Intermediate", iconKey: "postman", note: "API Testing, Endpoint Verification" },
+      { name: "Figma", level: "Intermediate", iconKey: "figma", note: "UI/UX Wireframing & Asset Visual" },
+      { name: "VS Code", level: "Advanced", iconKey: "vscode", note: "Primary Development IDE" },
     ],
   },
   {
     category: "Administrative & Communication",
     description: "Keahlian manajerial, verifikasi berkas, dan komunikasi profesional.",
     skills: [
-      { name: "Verifikasi Dokumen", level: "Advanced", icon: imgVscode, note: "Pengecekan keabsahan rapor & ijazah beasiswa" },
-      { name: "Koordinasi Instansi", level: "Advanced", icon: imgVscode, note: "Komunikasi aktif dengan perwakilan sekolah" },
-      { name: "Wawancara Kandidat", level: "Intermediate", icon: imgVscode, note: "Wawancara seleksi penerima beasiswa" },
-      { name: "Penulisan Artikel & Konten", level: "Advanced", icon: imgVscode, note: "Publikasi komunikasi yayasan & organisasi" },
+      { name: "Verifikasi Dokumen", level: "Advanced", iconKey: "doc-verify", note: "Pengecekan keabsahan rapor & ijazah beasiswa" },
+      { name: "Koordinasi Instansi", level: "Advanced", iconKey: "org-coord", note: "Komunikasi aktif dengan perwakilan sekolah" },
+      { name: "Wawancara Kandidat", level: "Intermediate", iconKey: "interview", note: "Wawancara seleksi penerima beasiswa" },
+      { name: "Penulisan Artikel & Konten", level: "Advanced", iconKey: "writing", note: "Publikasi komunikasi yayasan & organisasi" },
     ],
   },
 ];

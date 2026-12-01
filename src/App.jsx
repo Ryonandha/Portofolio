@@ -5,6 +5,7 @@ import {
   Mail,
   ExternalLink,
   FileText,
+  Download,
   Copy,
   Check,
   ArrowRight,
@@ -14,21 +15,21 @@ import {
   Sparkles,
   Layers,
   MapPin,
-  Calendar,
   Briefcase,
   ChevronRight,
   Award,
   Users,
   CheckCircle2,
-  Cloud,
   FileCheck,
 } from "lucide-react";
 import ProjectModal from "./components/ProjectModal/ProjectModal";
 import ProjectCover from "./components/ProjectCover/ProjectCover";
+import SkillIcon from "./components/SkillIcon/SkillIcon";
 import {
   personalInfo,
   professionalExperiences,
   educationHistory,
+  certifications,
   organizations,
   skillCategories,
   listProyek,
@@ -39,21 +40,27 @@ function App() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2500);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2500);
+    } catch {
+      window.location.href = `mailto:${personalInfo.email}`;
+    }
   };
 
-  // Filter projects
-  const filteredProjects = listProyek.filter((project) => {
-    if (activeFilter === "all") return true;
-    return project.category === activeFilter;
-  });
-
   const featuredProjects = listProyek.filter((p) => p.featured);
+  const otherProjects = listProyek.filter((p) => !p.featured);
+
+  // When "all" is active, display only non-featured projects below to avoid visual duplication
+  const filteredProjects =
+    activeFilter === "all"
+      ? otherProjects
+      : listProyek.filter((project) => project.category === activeFilter);
+
   const filterTabs = [
-    { id: "all", label: `Semua (${listProyek.length})` },
+    { id: "all", label: `Lainnya (${otherProjects.length})` },
     {
       id: "fullstack",
       label: `Full-Stack (${listProyek.filter((p) => p.category === "fullstack").length})`,
@@ -88,7 +95,7 @@ function App() {
               {/* Availability Badge */}
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/50 border border-emerald-500/30 text-emerald-300 text-xs font-mono">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Lulusan S1 Sistem Informasi (IPK 3.70) · Siap Kerja</span>
+                <span>Lulusan S1 Sistem Informasi (IPK {personalInfo.gpaShort}) · Siap Kerja</span>
               </div>
 
               {/* Headline */}
@@ -112,18 +119,32 @@ function App() {
                   href="#projects"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-sm transition-all shadow-md shadow-white/5 cursor-pointer"
                 >
-                  <span>Lihat Proyek & Skripsi</span>
+                  <span>Lihat Proyek &amp; Skripsi</span>
                   <ArrowRight size={16} />
                 </a>
 
-                <a
-                  href="/CV.pdf"
-                  download="CV_Ryonandha.pdf"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm border border-zinc-800 transition-all cursor-pointer"
-                >
-                  <FileText size={16} />
-                  <span>Unduh CV Resmi</span>
-                </a>
+                <div className="inline-flex items-stretch rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden">
+                  <a
+                    href="/CV.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-3 hover:bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm transition-all cursor-pointer"
+                    title="Buka pratinjau CV di tab baru"
+                  >
+                    <FileText size={16} />
+                    <span>Lihat CV Resmi</span>
+                  </a>
+                  <span className="w-px bg-zinc-800" aria-hidden="true" />
+                  <a
+                    href="/CV.pdf"
+                    download="CV_Ryonandha.pdf"
+                    className="inline-flex items-center justify-center px-3.5 py-3 hover:bg-zinc-800 text-zinc-300 hover:text-white transition-all cursor-pointer"
+                    title="Unduh CV (PDF)"
+                    aria-label="Unduh CV (PDF)"
+                  >
+                    <Download size={16} />
+                  </a>
+                </div>
 
                 <a
                   href={personalInfo.linkedin}
@@ -176,6 +197,7 @@ function App() {
                   <img
                     src="/Profile.png"
                     alt={personalInfo.fullName}
+                    fetchPriority="high"
                     className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
                   />
                 </div>
@@ -188,7 +210,7 @@ function App() {
                         Ryonandha Mitchell A. P.
                       </h2>
                       <p className="text-[11px] text-zinc-400 font-mono">
-                        STIKOM Yos Sudarso · IPK 3.70
+                        {personalInfo.shortInstitution} · IPK {personalInfo.gpaShort}
                       </p>
                     </div>
                     <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-500/30 text-[10px] font-mono text-emerald-300 shrink-0">
@@ -272,19 +294,24 @@ function App() {
                   <span>Sertifikasi Utama</span>
                 </h3>
                 <div className="space-y-3.5">
-                  <div className="p-3.5 rounded-xl bg-zinc-950/80 border border-zinc-800 space-y-1">
-                    <div className="text-xs font-mono text-indigo-400 font-semibold">BANGKIT ACADEMY 2024</div>
-                    <div className="text-sm font-bold text-white">Cloud Computing Graduate</div>
-                    <p className="text-xs text-zinc-400">
-                      Google, Tokopedia, Gojek, dan Traveloka. Menguasai Compute Engine, App Engine, Cloud Storage.
-                    </p>
-                  </div>
+                  {certifications.map((cert, idx) => (
+                    <div
+                      key={idx}
+                      className="p-3.5 rounded-xl bg-zinc-950/80 border border-zinc-800 space-y-1"
+                    >
+                      <div className="text-xs font-mono text-indigo-400 font-semibold uppercase">
+                        {cert.issuer} · {cert.year}
+                      </div>
+                      <div className="text-sm font-bold text-white">{cert.title}</div>
+                      <p className="text-xs text-zinc-400">{cert.credential}</p>
+                    </div>
+                  ))}
 
                   <div className="p-3.5 rounded-xl bg-zinc-950/80 border border-zinc-800 space-y-1">
                     <div className="text-xs font-mono text-emerald-400 font-semibold">PRESTASI AKADEMIK</div>
-                    <div className="text-sm font-bold text-white">IPK Kumulatif: 3.70 / 4.00</div>
+                    <div className="text-sm font-bold text-white">IPK Kumulatif: {educationHistory.gpa}</div>
                     <p className="text-xs text-zinc-400">
-                      Sekolah Tinggi Ilmu Komputer Yos Sudarso Purwokerto (Lulus Oktober 2026).
+                      {educationHistory.institution} ({educationHistory.graduation}).
                     </p>
                   </div>
                 </div>
@@ -374,28 +401,12 @@ function App() {
                 key={proj.id}
                 className="group rounded-2xl bg-zinc-900/40 border border-zinc-800 hover:border-zinc-700 overflow-hidden transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-0"
               >
-                {/* Project Image Preview */}
+                {/* Project Cover Preview */}
                 <div
                   className="lg:col-span-6 aspect-video lg:aspect-auto lg:min-h-[300px] bg-zinc-950 overflow-hidden relative cursor-pointer group-hover:opacity-95"
                   onClick={() => setSelectedProject(proj)}
                 >
-                  {proj.images && proj.images[0] ? (
-                    <>
-                      <img
-                        src={proj.images[0]}
-                        alt={proj.title}
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                      />
-                      {proj.images.length > 1 && (
-                        <span className="absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-full bg-zinc-950/80 border border-zinc-700/80 text-[11px] font-mono text-zinc-200 backdrop-blur-sm">
-                          {proj.images.length} Screens
-                        </span>
-                      )}
-                    </>
-                  ) : (
-                    <ProjectCover project={proj} variant="featured" />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-transparent to-transparent lg:hidden pointer-events-none" />
+                  <ProjectCover project={proj} variant="featured" />
                 </div>
 
                 {/* Project Details */}
@@ -483,12 +494,18 @@ function App() {
             ))}
           </div>
 
-          {/* All Projects Grid & Filter */}
+          {/* Other Projects / Category Catalog & Filter */}
           <div className="pt-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
               <div>
-                <h3 className="text-xl font-bold text-white tracking-tight">Katalog Lengkap Proyek Portofolio</h3>
-                <p className="text-xs sm:text-sm text-zinc-400">Pilih kategori untuk melihat repositori dan aplikasi lainnya</p>
+                <h3 className="text-xl font-bold text-white tracking-tight">
+                  {activeFilter === "all" ? "Proyek Lainnya" : "Proyek Berdasarkan Kategori"}
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-400">
+                  {activeFilter === "all"
+                    ? "Koleksi proyek web, API, dan machine learning lainnya di luar sorotan utama"
+                    : "Menampilkan seluruh proyek dalam kategori terpilih"}
+                </p>
               </div>
 
               {/* Filter Tabs */}
@@ -522,22 +539,7 @@ function App() {
                       className="aspect-video bg-zinc-950 overflow-hidden relative cursor-pointer"
                       onClick={() => setSelectedProject(project)}
                     >
-                      {project.images && project.images[0] ? (
-                        <>
-                          <img
-                            src={project.images[0]}
-                            alt={project.title}
-                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                          />
-                          {project.images.length > 1 && (
-                            <span className="absolute bottom-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full bg-zinc-950/80 border border-zinc-700/80 text-[10px] font-mono text-zinc-200 backdrop-blur-sm">
-                              {project.images.length} Screens
-                            </span>
-                          )}
-                        </>
-                      ) : (
-                        <ProjectCover project={project} variant="card" />
-                      )}
+                      <ProjectCover project={project} variant="card" />
                     </div>
 
                     {/* Content */}
@@ -640,11 +642,17 @@ function App() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skillCategories.map((cat) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+            {skillCategories.map((cat, idx) => (
               <div
                 key={cat.category}
-                className="p-6 rounded-2xl bg-zinc-900/30 border border-zinc-800/80 space-y-4 hover:border-zinc-700 transition-all flex flex-col justify-between"
+                className={`p-6 rounded-2xl bg-zinc-900/30 border border-zinc-800/80 space-y-4 hover:border-zinc-700 transition-all flex flex-col justify-between ${
+                  idx < 3
+                    ? "lg:col-span-2"
+                    : idx === 4
+                      ? "md:col-span-2 lg:col-span-3"
+                      : "lg:col-span-3"
+                }`}
               >
                 <div className="space-y-3">
                   <div>
@@ -662,11 +670,7 @@ function App() {
                         className="p-2 rounded-xl bg-zinc-950/60 border border-zinc-800/60 flex items-center justify-between gap-2.5"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <img
-                            src={skill.icon}
-                            alt={skill.name}
-                            className="w-5 h-5 object-contain shrink-0"
-                          />
+                          <SkillIcon iconKey={skill.iconKey} name={skill.name} />
                           <div className="min-w-0">
                             <div className="font-medium text-xs text-zinc-200 truncate">
                               {skill.name}

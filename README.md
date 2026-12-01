@@ -30,7 +30,9 @@ Website portofolio pribadi modern, minimalis, dan berfokus pada rekayasa perangk
 
 ```
 Portofolio/
-├── public/                     # Screenshot proyek, Profile.png & CV.pdf
+├── public/                     # Favicon, OG image, screenshot proyek, Profile.png & CV.pdf
+│   ├── favicon.svg             # Monogram personal R.
+│   ├── og-image.png            # Social share preview (1200x630)
 │   ├── Profile.png             # Foto profil utama
 │   ├── v2-main-screen.png      # SiPeka v2 — halaman utama & workspace
 │   ├── v2-result-screen.png    # SiPeka v2 — hasil analisis IndoBERT & HARS
@@ -46,8 +48,9 @@ Portofolio/
 │   ├── components/             # Komponen UI modular
 │   │   ├── Navbar.jsx          # Navigation bar
 │   │   ├── Footer.jsx          # Footer minimalis
-│   │   ├── ProjectCover/       # Sampul tipografi untuk proyek tanpa screenshot
-│   │   └── ProjectModal/       # Modal studi kasus detail
+│   │   ├── ProjectCover/       # Sampul tipografi seragam bergaya editorial
+│   │   ├── ProjectModal/       # Modal studi kasus detail & galeri screenshot
+│   │   └── SkillIcon/          # Ikon brand SVG/PNG & Lucide untuk skill
 │   ├── data.js                 # Data utama proyek, pengalaman & keahlian
 │   ├── App.jsx                 # Layout & interaksi halaman utama
 │   ├── main.jsx                # Entry point aplikasi
