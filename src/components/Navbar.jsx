@@ -59,7 +59,7 @@ const Navbar = () => {
           </nav>
 
           {/* Right Action Buttons */}
-          <div className="hidden sm:flex items-center gap-2">
+          <div className="hidden sm:flex items-center gap-2 shrink-0">
             <a
               href={personalInfo.linkedin}
               target="_blank"
@@ -83,7 +83,7 @@ const Navbar = () => {
             <a
               href="/CV.pdf"
               download="CV_Ryonandha.pdf"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs lg:text-sm font-medium rounded-lg bg-zinc-100 text-zinc-950 hover:bg-white hover:shadow-md hover:shadow-white/10 transition-all ml-1"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs lg:text-sm font-medium rounded-lg bg-zinc-100 text-zinc-950 hover:bg-white hover:shadow-md hover:shadow-white/10 transition-all ml-1 whitespace-nowrap shrink-0"
             >
               <FileText size={15} />
               <span>Unduh CV</span>

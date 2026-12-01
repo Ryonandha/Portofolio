@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { X, Github, ExternalLink, ChevronLeft, ChevronRight, CheckCircle2, Layers } from "lucide-react";
+import { X, Github, ExternalLink, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 import ReactDOM from "react-dom";
+import ProjectCover from "../ProjectCover/ProjectCover";
 
 const ProjectModal = ({ isOpen, onClose, project }) => {
   const [isAnimating, setIsAnimating] = useState(false);
@@ -92,16 +93,20 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
           {/* Media Preview Section */}
           <div className="relative w-full aspect-video sm:h-72 bg-zinc-950 flex items-center justify-center overflow-hidden group">
             {images.length > 0 ? (
-              <img
-                src={images[currentImageIndex]}
-                alt={`${project.title} screenshot`}
-                className="w-full h-full object-cover sm:object-contain transition-opacity duration-300"
-              />
+              <>
+                <img
+                  src={images[currentImageIndex]}
+                  alt={`${project.title} screenshot ${currentImageIndex + 1}`}
+                  className="w-full h-full object-contain p-1.5 transition-opacity duration-300"
+                />
+                {images.length > 1 && (
+                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-zinc-950/75 border border-zinc-800 text-[11px] font-mono text-zinc-300 backdrop-blur-sm">
+                    {currentImageIndex + 1} / {images.length}
+                  </span>
+                )}
+              </>
             ) : (
-              <div className="text-zinc-600 text-sm flex items-center gap-2">
-                <Layers size={18} />
-                <span>Pratinjau visual belum tersedia</span>
-              </div>
+              <ProjectCover project={project} variant="modal" />
             )}
 
             {/* Multiple Images Nav Controls */}

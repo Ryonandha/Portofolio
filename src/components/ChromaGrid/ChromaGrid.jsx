@@ -1,5 +1,6 @@
 import React from "react";
 import "./ChromaGrid.css";
+import ProjectCover from "../ProjectCover/ProjectCover";
 
 const ChromaGrid = ({ items, onItemClick }) => {
   return (
@@ -23,10 +24,7 @@ const ChromaGrid = ({ items, onItemClick }) => {
                 {thumbnail ? (
                   <img src={thumbnail} alt={item.title} className="chroma-img" />
                 ) : (
-                  // Tampilan jika gambar tidak ditemukan (Placeholder Rapi)
-                  <div className="w-full h-full flex items-center justify-center bg-indigo-900/20 text-indigo-300">
-                    <span className="text-sm font-medium">No Image</span>
-                  </div>
+                  <ProjectCover project={item} variant="card" />
                 )}
               </div>
 

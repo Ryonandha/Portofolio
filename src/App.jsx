@@ -24,6 +24,7 @@ import {
   FileCheck,
 } from "lucide-react";
 import ProjectModal from "./components/ProjectModal/ProjectModal";
+import ProjectCover from "./components/ProjectCover/ProjectCover";
 import {
   personalInfo,
   professionalExperiences,
@@ -51,6 +52,21 @@ function App() {
   });
 
   const featuredProjects = listProyek.filter((p) => p.featured);
+  const filterTabs = [
+    { id: "all", label: `Semua (${listProyek.length})` },
+    {
+      id: "fullstack",
+      label: `Full-Stack (${listProyek.filter((p) => p.category === "fullstack").length})`,
+    },
+    {
+      id: "ai",
+      label: `AI, NLP & Data (${listProyek.filter((p) => p.category === "ai").length})`,
+    },
+    {
+      id: "frontend",
+      label: `Frontend (${listProyek.filter((p) => p.category === "frontend").length})`,
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100 selection:bg-indigo-600 selection:text-white">
@@ -154,80 +170,59 @@ function App() {
 
             {/* Right Developer Profile Card */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="w-full max-w-sm rounded-2xl bg-zinc-900/80 border border-zinc-800 p-6 shadow-2xl backdrop-blur-sm space-y-6 relative group hover:border-zinc-700 transition-all">
-                {/* Profile Top */}
-                <div className="flex items-center gap-4">
-                  <div className="relative">
-                    <img
-                      src="/FOTO SAYA.jpg"
-                      alt={personalInfo.fullName}
-                      className="w-20 h-20 rounded-2xl object-cover bg-zinc-800 border-2 border-zinc-700 shadow-md"
-                    />
-                    <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-zinc-900 flex items-center justify-center">
-                      <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
+              <div className="w-full max-w-[330px] rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3 shadow-2xl backdrop-blur-sm space-y-3.5 relative group hover:border-zinc-700 transition-all">
+                {/* Portrait Frame */}
+                <div className="relative aspect-[2/3] w-full rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80">
+                  <img
+                    src="/Profile.png"
+                    alt={personalInfo.fullName}
+                    className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                </div>
+
+                {/* Identity & Status Footer */}
+                <div className="px-1 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h2 className="text-sm font-bold text-white tracking-tight leading-snug">
+                        Ryonandha Mitchell A. P.
+                      </h2>
+                      <p className="text-[11px] text-zinc-400 font-mono">
+                        STIKOM Yos Sudarso · IPK 3.70
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-500/30 text-[10px] font-mono text-emerald-300 shrink-0">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      Siap Kerja
                     </span>
                   </div>
 
-                  <div>
-                    <h2 className="text-base font-bold text-white tracking-tight leading-snug">
-                      Ryonandha Mitchell A. P.
-                    </h2>
-                    <p className="text-xs text-zinc-400 font-mono">STIKOM Yos Sudarso (2026)</p>
-                    <div className="flex items-center gap-1.5 text-xs text-emerald-400 mt-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                      <span>Available for IT &amp; Web Roles</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Status Box */}
-                <div className="p-3.5 rounded-xl bg-zinc-950/80 border border-zinc-800 text-xs space-y-1.5">
-                  <div className="flex items-center justify-between text-zinc-400 font-mono">
-                    <span>STATUS</span>
-                    <span className="text-emerald-400 font-semibold">FRESH GRADUATE</span>
-                  </div>
-                  <p className="text-zinc-300 font-medium">
-                    S1 Sistem Informasi (Lulus Okt 2026, IPK 3.70). Siap bekerja remote / on-site.
-                  </p>
-                </div>
-
-                {/* Core Skills Badges */}
-                <div className="space-y-2">
-                  <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider">Kompetensi Inti (CV)</span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {[
-                      "Laravel",
-                      "PHP",
-                      "Google Cloud (GCP)",
-                      "Python",
-                      "NLP (IndoBERT)",
-                      "React.js",
-                      "SQL & MySQL",
-                      "Microsoft Excel",
-                    ].map((tech) => (
+                  {/* Core Stack Pills */}
+                  <div className="flex flex-wrap gap-1">
+                    {["Laravel", "Next.js", "React", "Python", "IndoBERT", "GCP", "SQL"].map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-0.5 text-xs rounded-md bg-zinc-800/80 text-zinc-300 border border-zinc-700/60 font-mono"
+                        className="px-2 py-0.5 text-[10px] rounded-md bg-zinc-800/80 text-zinc-300 border border-zinc-700/60 font-mono"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
-                </div>
 
-                {/* Location & Contact Bar */}
-                <div className="pt-2 flex items-center justify-between border-t border-zinc-800/80 text-xs text-zinc-400">
-                  <span className="flex items-center gap-1.5">
-                    <MapPin size={14} className="text-zinc-400" />
-                    {personalInfo.location}
-                  </span>
-                  <a
-                    href={`mailto:${personalInfo.email}`}
-                    className="flex items-center gap-1 text-indigo-400 hover:text-indigo-300 transition-colors"
-                  >
-                    <Mail size={12} />
-                    <span>Email</span>
-                  </a>
+                  {/* Location & Email */}
+                  <div className="pt-2 flex items-center justify-between border-t border-zinc-800/80 text-xs text-zinc-400">
+                    <span className="flex items-center gap-1.5">
+                      <MapPin size={13} className="text-zinc-400" />
+                      {personalInfo.location}
+                    </span>
+                    <a
+                      href={`mailto:${personalInfo.email}`}
+                      className="flex items-center gap-1 text-indigo-400 hover:text-indigo-300 transition-colors"
+                    >
+                      <Mail size={12} />
+                      <span>Email</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -368,7 +363,7 @@ function App() {
               Proyek Pilihan &amp; Penelitian Skripsi
             </h2>
             <p className="text-zinc-400 text-sm sm:text-base max-w-2xl">
-              Proyek unggulan yang mencakup penelitian skripsi NLP IndoBERT dan sistem website relawan nyata.
+              Proyek unggulan mulai dari penelitian skripsi NLP IndoBERT, aplikasi web Next.js &amp; AI, hingga sistem backend Laravel.
             </p>
           </div>
 
@@ -381,21 +376,26 @@ function App() {
               >
                 {/* Project Image Preview */}
                 <div
-                  className="lg:col-span-6 aspect-video lg:aspect-auto bg-zinc-950 overflow-hidden relative cursor-pointer group-hover:opacity-95"
+                  className="lg:col-span-6 aspect-video lg:aspect-auto lg:min-h-[300px] bg-zinc-950 overflow-hidden relative cursor-pointer group-hover:opacity-95"
                   onClick={() => setSelectedProject(proj)}
                 >
                   {proj.images && proj.images[0] ? (
-                    <img
-                      src={proj.images[0]}
-                      alt={proj.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+                    <>
+                      <img
+                        src={proj.images[0]}
+                        alt={proj.title}
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      />
+                      {proj.images.length > 1 && (
+                        <span className="absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-full bg-zinc-950/80 border border-zinc-700/80 text-[11px] font-mono text-zinc-200 backdrop-blur-sm">
+                          {proj.images.length} Screens
+                        </span>
+                      )}
+                    </>
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-zinc-600 text-sm">
-                      Preview screenshot
-                    </div>
+                    <ProjectCover project={proj} variant="featured" />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent lg:hidden" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-transparent to-transparent lg:hidden pointer-events-none" />
                 </div>
 
                 {/* Project Details */}
@@ -450,29 +450,32 @@ function App() {
                         <ArrowRight size={15} />
                       </button>
 
-                      {proj.github && (
-                        <a
-                          href={proj.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors ml-auto"
-                          aria-label="Lihat GitHub"
-                        >
-                          <Github size={18} />
-                        </a>
-                      )}
+                      <div className="flex items-center gap-1 ml-auto">
+                        {proj.github && (
+                          <a
+                            href={proj.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
+                            aria-label="Lihat GitHub"
+                          >
+                            <Github size={18} />
+                          </a>
+                        )}
 
-                      {proj.demo && (
-                        <a
-                          href={proj.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
-                          aria-label="Kunjungi Demo"
-                        >
-                          <ExternalLink size={18} />
-                        </a>
-                      )}
+                        {proj.demo && (
+                          <a
+                            href={proj.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-indigo-300 hover:text-white rounded-lg bg-indigo-950/50 hover:bg-indigo-600/80 border border-indigo-500/30 transition-colors"
+                            aria-label="Kunjungi Demo"
+                          >
+                            <span>Live</span>
+                            <ExternalLink size={14} />
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -490,12 +493,7 @@ function App() {
 
               {/* Filter Tabs */}
               <div className="flex items-center gap-1.5 bg-zinc-900/80 p-1 rounded-xl border border-zinc-800 overflow-x-auto">
-                {[
-                  { id: "all", label: "Semua (8)" },
-                  { id: "fullstack", label: "Full-Stack (3)" },
-                  { id: "ai", label: "AI, NLP & Data (3)" },
-                  { id: "frontend", label: "Frontend (2)" },
-                ].map((tab) => (
+                {filterTabs.map((tab) => (
                   <button
                     key={tab.id}
                     onClick={() => setActiveFilter(tab.id)}
@@ -525,15 +523,20 @@ function App() {
                       onClick={() => setSelectedProject(project)}
                     >
                       {project.images && project.images[0] ? (
-                        <img
-                          src={project.images[0]}
-                          alt={project.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
+                        <>
+                          <img
+                            src={project.images[0]}
+                            alt={project.title}
+                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                          />
+                          {project.images.length > 1 && (
+                            <span className="absolute bottom-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full bg-zinc-950/80 border border-zinc-700/80 text-[10px] font-mono text-zinc-200 backdrop-blur-sm">
+                              {project.images.length} Screens
+                            </span>
+                          )}
+                        </>
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-zinc-600 text-xs">
-                          No Image
-                        </div>
+                        <ProjectCover project={project} variant="card" />
                       )}
                     </div>
 
